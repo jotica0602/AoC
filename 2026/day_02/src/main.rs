@@ -20,7 +20,7 @@ fn main() {
     actual = 0;
 
     while program.len() > 0{
-        let (next_pos,best_distance,index) = rearrange(&mut program, &indices, &actual, &waypoints);
+        let (next_pos,best_distance,index) = rearrange(&mut program, &indices, &actual);
         actual = next_pos;
         part_2 += best_distance;
         program.remove(index);
@@ -37,7 +37,7 @@ fn get_distance(indices:&HashMap<char,usize>, actual:&usize, c:&char) -> i32{
     (indices[&c] - *actual) as i32
 }
 
-fn rearrange(program: &mut Vec<char>, indices: &HashMap<char, usize>, actual: &usize, waypoints: &Vec<char>) -> (usize,i32,usize) {
+fn rearrange(program: &mut Vec<char>, indices: &HashMap<char, usize>, actual: &usize) -> (usize,i32,usize) {
     let mut candidate = 6;
     let mut index: usize = 6;
     let mut best  = 0;
